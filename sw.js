@@ -1,4 +1,4 @@
-const CACHE_NAME = 'grupo-roraima-v1';
+const CACHE_NAME = 'grupo-roraima-v2';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
