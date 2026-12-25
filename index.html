@@ -436,19 +436,58 @@
 
     <!-- PESTAÑA 3: DROPANAS -->
     <section id="tab-dropanas" class="tab-content">
-      <div class="card dropanas-banner">
-        <h2>Acceso directo a Dropanas</h2>
-        <p>Abre el panel oficial para consultar catálogo, montar pedidos, revisar guías y tu billetera.</p>
-        <a href="https://app.dropanas.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-          Abrir app.dropanas.com ↗
-        </a>
-      </div>
+      <<div class="card">
+  <h2>Mini-Tracker de Pedidos</h2>
 
-      <div class="card">
-        <h2>Notas rápidas</h2>
-        <label for="notas">Se guardan automáticamente en tu teléfono</label>
-        <textarea id="notas" rows="6" placeholder="Anota clientes pendientes, productos ganadores o recordatorios..." oninput="guardarNotas()"></textarea>
-      </div>
+  <div class="row">
+    <div>
+      <label for="ped-cliente">Cliente</label>
+      <input type="text" id="ped-cliente" placeholder="Ej: Carlos M." />
+    </div>
+    <div>
+      <label for="ped-producto">Producto</label>
+      <input type="text" id="ped-producto" placeholder="Ej: Audífonos Pro" />
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label for="ped-monto">Monto ($ o Bs)</label>
+      <input type="text" id="ped-monto" placeholder="Ej: $23.00" />
+    </div>
+    <div>
+      <label for="ped-pago">Método de pago</label>
+      <select id="ped-pago">
+        <option value="Pago Móvil">Pago Móvil</option>
+        <option value="Zelle">Zelle</option>
+        <option value="Binance">Binance</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label for="ped-agencia">Agencia / Guía</label>
+      <input type="text" id="ped-agencia" placeholder="Ej: MRW 12345" />
+    </div>
+    <div>
+      <label for="ped-estado">Estado</label>
+      <select id="ped-estado">
+        <option value="Pendiente">Pendiente</option>
+        <option value="Confirmado">Confirmado</option>
+        <option value="Enviado">Enviado</option>
+        <option value="Entregado">Entregado</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" onclick="agregarPedido()">
+    + Guardar pedido
+  </button>
+
+  <div id="lista-pedidos" style="margin-top: 14px;"></div>
+</div>
+
     </section>
   </main>
 
