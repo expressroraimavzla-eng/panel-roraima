@@ -590,6 +590,71 @@
     function guardarNotas() {
       localStorage.setItem('gr_notas', document.getElementById('notas').value);
     }
+let pedidos = JSON.parse(localStorage.getItem('gr_pedidos') || '[]');
+
+function clasePago(metodo) {
+  if (metodo === 'Zelle') return 'badge-zelle';
+  if (metodo === 'Binance') return 'badge-binance';
+  return 'badge-pagomovil';
+}
+
+function renderPedidos() {
+  const cont = document.getElementById('lista-pedidos');
+  if (!cont) return;
+
+  if (pedidos.length === 0) {
+    cont.innerHTML = '<p style="color: var(--muted); font-size: 0.85rem; text-align: center;">Aún no hay pedidos guardados.</p>';
+    return;
+  }
+
+  cont.innerHTML = pedidos.map((p, i) => `
+    <div class="pedido-item">
+      <div class="pedido-top">
+        <strong>${p.cliente} · ${p.producto}</strong>
+        <button class="btn-del" onclick="eliminarPedido(${i})">Eliminar</button>
+      </div>
+      <div class="pedido-meta">
+        Monto: <strong>${p.monto}</strong> ${p.agencia ? `· ${p.agencia}` : ''}
+      </div>
+      <div style="margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap;">
+        <span class="badge ${clasePago(p.pago)}">${p.pago}</span>
+        <span class="badge badge-estado">${p.estado}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function agregarPedido() {
+  const cliente = document.getElementById('ped-cliente').value.trim();
+  const producto = document.getElementById('ped-producto').value.trim();
+  const monto = document.getElementById('ped-monto').value.trim();
+  const pago = document.getElementById('ped-pago').value;
+  const agencia = document.getElementById('ped-agencia').value.trim();
+  const estado = document.getElementById('ped-estado').value;
+
+  if (!cliente || !producto) {
+    showToast('Falta cliente o producto');
+    return;
+  }
+
+  pedidos.unshift({ cliente, producto, monto: monto || '—', pago, agencia, estado });
+  localStorage.setItem('gr_pedidos', JSON.stringify(pedidos));
+
+  // Limpiar campos rápidos
+  document.getElementById('ped-cliente').value = '';
+  document.getElementById('ped-producto').value = '';
+  document.getElementById('ped-monto').value = '';
+  document.getElementById('ped-agencia').value = '';
+
+  renderPedidos();
+  showToast('Pedido guardado');
+}
+
+function eliminarPedido(index) {
+  pedidos.splice(index, 1);
+  localStorage.setItem('gr_pedidos', JSON.stringify(pedidos));
+  renderPedidos();
+}
 
     // Inicialización al cargar
     window.addEventListener('DOMContentLoaded', () => {
@@ -601,7 +666,8 @@
 
       calcular();
       actualizarPlantilla();
-
+renderPedidos();
+      
       // Registro del Service Worker para PWA
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('sw.js').catch(() => {});
